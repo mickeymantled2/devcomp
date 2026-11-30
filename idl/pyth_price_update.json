@@ -1,0 +1,50 @@
+{
+  "address": "rec5EKMGg6MxZYaMdyBfgwp4d5rB9T1VQH5pJv5LtFJ",
+  "metadata": {
+    "name": "pyth_solana_receiver",
+    "description": "PriceUpdateV2 account from the Pyth Solana receiver (pyth-solana-receiver-sdk price_update.rs). Not part of the pump IDLs; checked against live SOL/USD and BTC/USD push feed accounts."
+  },
+  "accounts": [
+    { "name": "PriceUpdateV2", "discriminator": [34, 241, 35, 99, 157, 126, 244, 205] }
+  ],
+  "types": [
+    {
+      "name": "PriceUpdateV2",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "write_authority", "type": "pubkey" },
+          { "name": "verification_level", "type": { "defined": { "name": "VerificationLevel" } } },
+          { "name": "price_message", "type": { "defined": { "name": "PriceFeedMessage" } } },
+          { "name": "posted_slot", "type": "u64" }
+        ]
+      }
+    },
+    {
+      "name": "VerificationLevel",
+      "type": {
+        "kind": "enum",
+        "variants": [
+          { "name": "Partial", "fields": [{ "name": "num_signatures", "type": "u8" }] },
+          { "name": "Full" }
+        ]
+      }
+    },
+    {
+      "name": "PriceFeedMessage",
+      "type": {
+        "kind": "struct",
+        "fields": [
+          { "name": "feed_id", "type": { "array": ["u8", 32] } },
+          { "name": "price", "type": "i64" },
+          { "name": "conf", "type": "u64" },
+          { "name": "exponent", "type": "i32" },
+          { "name": "publish_time", "type": "i64" },
+          { "name": "prev_publish_time", "type": "i64" },
+          { "name": "ema_price", "type": "i64" },
+          { "name": "ema_conf", "type": "u64" }
+        ]
+      }
+    }
+  ]
+}

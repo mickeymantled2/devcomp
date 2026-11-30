@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Admin | Souvenir Dev Competition</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="admin">
+  <div class="airmail" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="/">Souvenir</a>
+      <span class="par-avion">Admin</span>
+    </header>
+
+    <section id="login">
+      <h2>Sign in</h2>
+      <form class="card" id="login-form">
+        <label class="field"><span>Admin token</span><input type="password" name="token" autocomplete="current-password" required></label>
+        <button class="btn" type="submit">Open admin</button>
+        <div class="notice bad" id="login-msg" hidden></div>
+      </form>
+    </section>
+
+    <div id="panel" hidden>
+      <section>
+        <div class="section-head"><h2>Final snapshot</h2><button class="btn ghost sm" id="logout" type="button">Sign out</button></div>
+        <div class="card">
+          <dl class="kv" id="snap"></dl>
+          <div class="actions">
+            <button class="btn sm" id="btn-refresh" type="button">Read market caps now</button>
+            <button class="btn sm ghost" id="btn-export" type="button">Export results CSV</button>
+            <button class="btn sm red" id="btn-reopen" type="button">Discard final snapshot</button>
+          </div>
+          <p class="muted">Discarding clears the final values. If the close is already in the past, a new final reading is taken right away, so move the close first if you want to reopen the contest.</p>
+          <div class="notice" id="act-msg" hidden></div>
+        </div>
+      </section>
+
+      <section>
+        <div class="section-head"><h2>Entries</h2><span class="muted mono" id="entry-counts"></span></div>
+        <div class="tabs" id="tabs">
+          <button class="btn sm ghost" data-tab="pending" aria-pressed="true" type="button">Pending</button>
+          <button class="btn sm ghost" data-tab="approved" aria-pressed="false" type="button">Approved</button>
+          <button class="btn sm ghost" data-tab="rejected" aria-pressed="false" type="button">Rejected</button>
+          <button class="btn sm ghost" data-tab="all" aria-pressed="false" type="button">All</button>
+        </div>
+        <ol class="board" id="entries"></ol>
+        <div class="empty" id="entries-empty" hidden>Nothing here.</div>
+      </section>
+
+      <section>
+        <h2>Settings</h2>
+        <p class="muted">Saved settings apply right away. No redeploy needed.</p>
+        <form class="card" id="settings-form">
+          <label class="field"><span>Contest name</span><input name="name" maxlength="80" required></label>
+          <label class="field"><span>Prize text</span><textarea name="prize_text" rows="2" maxlength="500"></textarea></label>
+          <div class="two">
+            <label class="field"><span>Window opens (your local time)</span><input type="datetime-local" name="open_at" step="1"></label>
+            <label class="field"><span>Window closes (your local time)</span><input type="datetime-local" name="close_at" step="1"></label>
+          </div>
+          <p class="hint" id="tz-hint"></p>
+          <label class="field"><span>Prize split, percent by place, comma separated</span><input name="split" placeholder="e.g. 40, 25, 15, 10, 10" class="addr"></label>
+          <p class="hint" id="split-sum"></p>
+          <label class="field"><span>Minimum market cap to place (USD)</span><input name="min_mcap_usd" type="number" min="0" step="1" class="addr"></label>
+          <label class="field"><span>Rules, one per line</span><textarea name="rules" rows="8" maxlength="6000"></textarea></label>
+          <label class="field"><span>Auto approve new entries</span>
+            <select name="auto_approve"><option value="false">No, review each entry</option><option value="true">Yes, approve automatically</option></select>
+          </label>
+          <button class="btn" type="submit">Save settings</button>
+          <div class="notice" id="set-msg" hidden></div>
+        </form>
+      </section>
+    </div>
+    <footer></footer>
+  </div>
+  <script src="/admin.js" defer></script>
+</body>
+</html>

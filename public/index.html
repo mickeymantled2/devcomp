@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Souvenir Dev Competition</title>
+  <meta name="description" content="Launch a coin on pump.fun, register it, and climb the Souvenir leaderboard. Ranked by onchain market cap at the close.">
+  <meta name="theme-color" content="#f4f1e8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <div class="airmail" aria-hidden="true"></div>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://souvenir.finance" rel="noopener">Souvenir</a>
+      <span class="par-avion" aria-hidden="true">Par avion</span>
+    </header>
+
+    <main>
+      <div class="hero">
+        <div class="eyebrow">Dev competition</div>
+        <h1 id="contest-name">Souvenir Dev Competition</h1>
+        <p class="prize" id="prize-text"></p>
+        <div class="postmark" id="postmark" aria-hidden="true"></div>
+
+        <div class="countdown" aria-live="polite">
+          <div class="cd-label" id="cd-label">Loading</div>
+          <div class="cd-grid" id="cd-grid" hidden>
+            <div class="cd-cell"><div class="cd-num" id="cd-d">00</div><div class="cd-unit">days</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-h">00</div><div class="cd-unit">hrs</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-m">00</div><div class="cd-unit">min</div></div>
+            <div class="cd-cell"><div class="cd-num" id="cd-s">00</div><div class="cd-unit">sec</div></div>
+          </div>
+          <div class="cd-final" id="cd-final" hidden></div>
+          <div class="cd-date mono" id="cd-date"></div>
+        </div>
+
+        <div class="stats" id="stats"></div>
+        <div class="cta">
+          <a class="btn red" href="#register">Register your coin</a>
+          <a class="btn ghost" href="#rules">Rules</a>
+        </div>
+      </div>
+
+      <section id="leaderboard" aria-labelledby="lb-title">
+        <div class="section-head">
+          <h2 id="lb-title">Leaderboard</h2>
+          <span class="muted mono" id="updated"></span>
+        </div>
+        <p class="muted" id="board-note"></p>
+        <ol class="board" id="board"></ol>
+        <div class="empty" id="board-empty" hidden>No coins on the board yet. Launch one and register it below.</div>
+
+        <div id="out-wrap" hidden>
+          <h3 class="sub-h">Not placing</h3>
+          <ol class="board" id="out"></ol>
+        </div>
+      </section>
+
+      <section id="register" aria-labelledby="reg-title">
+        <div class="grid-2">
+          <div>
+            <h2 id="reg-title">Register</h2>
+            <p>Launched a coin on pump.fun inside the window? Send it in. We read it straight from chain.</p>
+            <p class="muted">Your payout wallet stays private. It is never shown on this page or returned by the public API.</p>
+          </div>
+          <form class="card" id="reg-form" novalidate>
+            <label class="field" data-f="mint">
+              <span>Coin contract address</span>
+              <input class="addr" name="mint" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Mint address ending in pump">
+              <small class="err" aria-live="polite"></small>
+            </label>
+            <label class="field" data-f="payout_wallet">
+              <span>Payout wallet</span>
+              <input class="addr" name="payout_wallet" autocomplete="off" autocapitalize="off" spellcheck="false" required placeholder="Solana wallet for the prize">
+              <small class="err" aria-live="polite"></small>
+            </label>
+            <div class="two">
+              <label class="field" data-f="x_handle">
+                <span>X handle</span>
+                <input name="x_handle" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@handle">
+                <small class="err" aria-live="polite"></small>
+              </label>
+              <label class="field" data-f="telegram">
+                <span>Telegram username</span>
+                <input name="telegram" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@username">
+                <small class="err" aria-live="polite"></small>
+              </label>
+            </div>
+            <p class="hint" data-f="contact">At least one of X or Telegram is required so we can reach you. <small class="err" aria-live="polite"></small></p>
+            <div class="hp" aria-hidden="true">
+              <label>Website <input name="website" tabindex="-1" autocomplete="off"></label>
+            </div>
+            <button class="btn" type="submit" id="reg-btn">Submit entry</button>
+            <div class="notice" id="reg-msg" role="status" hidden></div>
+          </form>
+        </div>
+      </section>
+
+      <section id="rules" aria-labelledby="rules-title">
+        <div class="grid-2">
+          <div>
+            <h2 id="rules-title">Rules</h2>
+            <ol class="rules" id="rules-list"></ol>
+          </div>
+          <div>
+            <h2>Prize split</h2>
+            <p class="muted" id="split-note"></p>
+            <table class="split" id="split-table" hidden>
+              <thead><tr><th>Place</th><th>Share of prize pool</th></tr></thead>
+              <tbody id="split-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <p>Market caps are read onchain from pump.fun bonding curves and PumpSwap pools, priced in USD with Pyth oracles. Not financial advice.</p>
+      <p><a href="https://souvenir.finance" rel="noopener">souvenir.finance</a></p>
+    </footer>
+  </div>
+  <div class="airmail thin" aria-hidden="true"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>

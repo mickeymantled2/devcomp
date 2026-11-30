@@ -1,0 +1,39 @@
+# Render Blueprint: one always-on web service and one Postgres database.
+# Both plans below are paid. Free web services sleep when idle, which would
+# miss the timer for the final reading at the close, so the web service needs
+# a paid instance. Review the plans before applying this Blueprint.
+services:
+  - type: web
+    name: souvenir-dev-contest
+    runtime: node
+    plan: starter
+    region: oregon
+    numInstances: 1 # keep a single instance: the close timer must fire exactly once
+    buildCommand: npm ci --omit=dev
+    startCommand: node server.js
+    healthCheckPath: /healthz
+    envVars:
+      - key: NODE_VERSION
+        value: "22"
+      - key: DATABASE_URL
+        fromDatabase:
+          name: souvenir-dev-contest-db
+          property: connectionString
+      - key: ADMIN_TOKEN
+        generateValue: true
+      - key: RPC_URL
+        sync: false # set this yourself in the Render dashboard
+      - key: REFRESH_SECONDS
+        value: "120"
+      - key: PYTH_MAX_AGE_SECONDS
+        value: "120"
+      - key: QUOTE_MINTS
+        sync: false # optional, see README
+
+databases:
+  - name: souvenir-dev-contest-db
+    plan: basic-256mb
+    region: oregon
+    databaseName: souvenir_contest
+    user: souvenir
+    ipAllowList: [] # reachable only from Render services in the same region
