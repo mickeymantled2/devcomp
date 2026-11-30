@@ -197,6 +197,7 @@ class Engine {
       if (e.code === 'LEGACY_RAYDIUM') throw tagged('TOO_EARLY', 'This coin launched before the contest window opened.');
       throw tagged('RPC_DOWN', 'Could not read the coin from chain right now. Please try again in a minute.');
     }
+    if (coin.mayhem) throw tagged('MAYHEM', 'Mayhem mode coins are not allowed in this competition.');
     let launch;
     try {
       launch = await launchTime(this.rpc, coin);

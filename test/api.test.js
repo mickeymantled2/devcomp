@@ -108,6 +108,18 @@ test('non pump coin is refused', async (t) => {
   assert.equal(r.json.code, 'NOT_PUMP');
 });
 
+test('mayhem mode coins are refused', async (t) => {
+  const s = await setup();
+  t.after(s.close);
+  const mint = await s.coin('mayhem');
+  await s.chain.addCurve(mint, { is_mayhem_mode: true, created_at_slot: 999n });
+  s.chain.blockTimes.set(999, Math.floor((OPEN + HOUR) / 1000));
+  const r = await s.register(mint);
+  assert.equal(r.status, 400);
+  assert.equal(r.json.code, 'MAYHEM');
+  assert.equal(await s.db.getEntryByMint(mint), null);
+});
+
 test('duplicate registration is rejected', async (t) => {
   const s = await setup();
   t.after(s.close);

@@ -70,7 +70,7 @@ function createApp({ db, engine, adminToken, registerLimit = { windowMs: 15 * 60
       const entry = await engine.register(v.value);
       res.status(201).json({ ok: true, id: entry.id, status: entry.status, name: entry.name, symbol: entry.symbol });
     } catch (e) {
-      const map = { DUPLICATE: 409, CLOSED: 403, NOT_OPEN: 403, NOT_PUMP: 400, TOO_EARLY: 400, LAUNCH_UNKNOWN: 400, RPC_DOWN: 503 };
+      const map = { DUPLICATE: 409, CLOSED: 403, NOT_OPEN: 403, NOT_PUMP: 400, MAYHEM: 400, TOO_EARLY: 400, LAUNCH_UNKNOWN: 400, RPC_DOWN: 503 };
       if (map[e.code]) return res.status(map[e.code]).json({ error: e.message, code: e.code });
       next(e);
     }

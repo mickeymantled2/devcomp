@@ -47,7 +47,7 @@ Open http://localhost:3000 and http://localhost:3000/admin (token `dev-admin`). 
 npm test
 ```
 
-37 tests. The decoder and math tests build account buffers from the same IDLs the reader uses: a curve coin, a graduated coin with negative `virtual_quote_reserves`, a coin quoted in another pump coin, a non pump address, short legacy accounts, a stale or mismatched price feed, a quote chain that loops, and the pool PDA from the PumpSwap README example. The API tests run against pg-mem: validation errors, duplicates, pending then approved, ranking with a split and a minimum market cap, launch before the window, registration after the close, the final snapshot and a late boot, CSV export, and admin auth.
+38 tests. The decoder and math tests build account buffers from the same IDLs the reader uses: a curve coin, a graduated coin with negative `virtual_quote_reserves`, a coin quoted in another pump coin, a non pump address, short legacy accounts, a stale or mismatched price feed, a quote chain that loops, and the pool PDA from the PumpSwap README example. The API tests run against pg-mem: validation errors, duplicates, pending then approved, ranking with a split and a minimum market cap, launch before the window, mayhem coins refused, registration after the close, the final snapshot and a late boot, CSV export, and admin auth.
 
 ## Running against real Postgres and mainnet
 
@@ -107,7 +107,7 @@ The snapshot panel shows when the final reading was taken, its slot, and how man
 - Coin address and payout wallet must be valid Solana public keys, and must differ.
 - X handles: 1 to 15 letters, numbers or underscores. Telegram: 5 to 32 characters. URLs like `x.com/name` and `t.me/name` are accepted. At least one of the two is required.
 - Duplicate coins are refused. Registration closes at the close.
-- The coin is read from chain on submit. Anything without a pump bonding curve owned by the pump program is refused. Name and ticker come from the Token-2022 metadata extension, or from Metaplex metadata for older SPL coins.
+- The coin is read from chain on submit. Anything without a pump bonding curve owned by the pump program is refused. Mayhem mode coins (`is_mayhem_mode` on the curve) are refused. Name and ticker come from the Token-2022 metadata extension, or from Metaplex metadata for older SPL coins.
 - Launch time comes from the curve's `created_at_slot` and `getBlockTime`. Curves written before that field existed fall back to the curve's signature history. Coins launched before the window opened are refused.
 - New entries are pending unless auto approve is on.
 - Rate limited to 8 attempts per 15 minutes per IP, plus a hidden honeypot field.
@@ -176,7 +176,7 @@ If USD cannot be resolved, the quote market cap is stored and shown, no USD valu
 
 - Quote unit market caps match pump.fun. The small USD gap comes from SOL price sources: Pyth here, pump.fun's own feed there.
 - A few very active coins differed by 1% to 12% in one run and flipped sign in the next, because pump.fun's list is cached for a few seconds.
-- Mayhem mode coins mint 2B tokens, with 1B held by the mayhem program's vault. The formula uses mint supply, so these read exactly double what pump.fun shows. pump.fun excludes the vault's tokens.
+- Mayhem mode coins mint 2B tokens, with 1B held by the mayhem program's vault, so they read exactly double what pump.fun shows. They are not allowed in the competition and registration refuses them, so this never affects ranking.
 - Coins quoted in assets with no configured USD source (PUMP, tokenized stocks, other listed quote mints) show a quote market cap but no USD value.
 - Launch times from `created_at_slot` matched pump.fun's creation timestamps to the second.
 

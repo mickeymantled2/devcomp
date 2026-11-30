@@ -2,7 +2,7 @@
 // Contest settings, phase, ranking and CSV export. Pure functions.
 
 const DEFAULT_RULES = [
-  'Launch a new coin on pump.fun inside the contest window.',
+  'Launch a new coin on pump.fun inside the contest window. Mayhem mode coins are not allowed.',
   'Register the coin contract address with a payout wallet and an X or Telegram handle.',
   'Entries are reviewed before they appear on the leaderboard.',
   'Ranking is by market cap at the exact close of the window, read onchain.',
